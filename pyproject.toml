@@ -1,0 +1,22 @@
+# Python tooling for the cart builder and test harness.
+# (The game itself is PICO-8 Lua in src/, linted by shrinko8; see tools/lint.sh.)
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["tools/.shrinko8", "tools/.venv", "tools/.pico8home"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify, comprehensions
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4"]
+ignore = [
+    "E402",  # tools add .shrinko8 / tools to sys.path before importing
+    "SIM108",  # ternaries are not always clearer
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["build", "pico", "autoplay", "fuzz", "realpico", "preview", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools", "tests"]
