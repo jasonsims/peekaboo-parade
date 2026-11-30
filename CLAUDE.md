@@ -1,8 +1,7 @@
 # Peekaboo Parade
 
-A PICO-8 top-down hide-and-seek game for ~5-year-olds (made for the owner's
-son). You explore a 3×3 world, find 9 hidden animals, and they follow you in a
-parade. The research and design rationale is in DESIGN.md; play/tooling docs
+A PICO-8 top-down hide-and-seek game for young kids (roughly 4 to 6). You
+explore a 3×3 world, find 9 hidden animals, and they follow you in a parade. The research and design rationale is in DESIGN.md; play/tooling docs
 are in README.md.
 
 ## Layout and workflow
@@ -59,8 +58,8 @@ are in README.md.
 ## Decisions so far
 
 - Name: "Peekaboo Parade". Hero: a kid in a blue dino onesie with yellow spikes,
-  whose call pose is both arms up. Rejected options: a likeness of the owner's
-  son, a super kid, and a raincoat explorer (`docs/alt_heroes.py`).
+  whose call pose is both arms up. Rejected options: a super kid and a raincoat
+  explorer (`docs/alt_heroes.py`).
 - No fail state, no timer, no enemies. Any button starts. Searching is walking
   into a spot. ❎/🅾️ calls out (a hidden friend answers; otherwise the parade
   sings and an arrow points onward). Stars are the points (10 per friend, 2 per
