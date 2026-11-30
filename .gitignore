@@ -1,0 +1,14 @@
+# harness tooling (tools/setup.sh)
+tools/.venv/
+tools/.shrinko8/
+tools/.pico8home/
+tools/.manifest.json
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# generated: carts for sharing, test screenshots
+dist/
+shots/real/
+shots/scenes/
+shots/fuzz_fail.png

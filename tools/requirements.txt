@@ -1,0 +1,8 @@
+# pinned tooling for the build, harness, tests and linters (tools/setup.sh)
+lupaz8==2.8.0.1
+pillow==13.0.0
+pytest==9.2.0
+ruff==0.17.6
+shellcheck-py==0.11.0.1
+actionlint-py==1.7.12.25
+git-cliff==2.14.2
