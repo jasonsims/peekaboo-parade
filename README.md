@@ -13,6 +13,9 @@ A recorded playthrough of the whole level (by the test bot) is in [`shots/demo.m
 
 ## Play it
 
+**In your browser:** <https://jasonsims.github.io/peekaboo-parade/>. Nothing to
+install, and it works on phones and tablets too.
+
 The carts (`peekaboo_parade.p8` and the cartridge image
 `peekaboo_parade.p8.png`) are on the repo's **Releases** page. Version tags
 (`v1.0.0`…) are full releases, and the newest is marked **Latest**. Every merge
@@ -81,7 +84,11 @@ tools/setup.sh      # once: python venv with pinned tools + shrinko8 at a pinned
 tools/make.sh       # build, refresh the label, export carts to dist/, lint, test
 tools/lint.sh       # lint only (--fix applies ruff's safe fixes and formatting)
 tools/play.sh       # build and open in PICO-8
+tools/web.sh        # export the browser version to dist/web/ (--publish: push it to GitHub Pages)
 ```
+
+The browser version needs the real PICO-8 to export, so CI can't update it.
+Run `tools/web.sh --publish` after changing the game.
 
 Commit the rebuilt `peekaboo_parade.p8` with your source changes: CI fails if it
 doesn't match `src/`.
