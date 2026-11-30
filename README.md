@@ -137,3 +137,9 @@ Budget right now: **6333 / 8192 tokens**, 14 free 8×8 sprite cells.
 * A "favourite friend" who leads the parade, or a camera button that saves a parade photo.
 * The parade marching into the house at the end.
 * A second, night-time world with the same friends hiding in new places.
+
+## License
+
+[CC BY-NC-SA 4.0](LICENSE), the usual license for PICO-8 carts: play it, share
+it and remix it, as long as you give credit, don't use it commercially, and
+share remixes under the same terms.
