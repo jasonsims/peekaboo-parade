@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Set up tooling
+        run: PYTHON=python tools/setup.sh
+      - name: Committed cart matches src/
+        run: |
+          tools/.venv/bin/python tools/build.py
+          git diff --exit-code -- peekaboo_parade.p8 || {
+            echo "::error::peekaboo_parade.p8 is out of date: run tools/build.py and commit it"
+            exit 1
+          }
+      - name: Lint
+        run: tools/lint.sh
+      - name: Test (headless harness; real PICO-8 tests are skipped in CI)
+        run: tools/.venv/bin/python -m pytest -q
+
+  prerelease:
+    # every merge (push) to master that passes the checks gets a prerelease
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: prerelease
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git-cliff needs the history and earlier tags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Set up tooling
+        run: PYTHON=python tools/setup.sh
+      - name: Build carts
+        run: |
+          tools/.venv/bin/python tools/build.py
+          mkdir -p dist
+          cp peekaboo_parade.p8 dist/
+          tools/.venv/bin/python tools/.shrinko8/shrinko8.py peekaboo_parade.p8 dist/peekaboo_parade.p8.png --title "peekaboo parade"
+      - name: Release notes (git-cliff)
+        run: |
+          echo "TAG=pre-${{ github.run_number }}" >> "$GITHUB_ENV"
+          tools/.venv/bin/git-cliff --config cliff.toml --unreleased --tag "pre-${{ github.run_number }}" --strip header -o notes.md
+          cat notes.md
+      - name: Create prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" dist/peekaboo_parade.p8 dist/peekaboo_parade.p8.png \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "Peekaboo Parade $TAG" --notes-file notes.md
