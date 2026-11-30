@@ -1,5 +1,7 @@
 # git-cliff config: release notes from conventional commits.
-# Prereleases are tagged pre-<n> by .github/workflows/ci.yml.
+# Prereleases are tagged pre-<n> by .github/workflows/ci.yml. Version tags
+# (v1.0.0…) override tag_pattern there with --tag-pattern, so their notes cover
+# everything since the previous version tag.
 
 [changelog]
 header = ""

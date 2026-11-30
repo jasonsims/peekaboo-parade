@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [master]
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -36,15 +37,17 @@ jobs:
       - name: Test (headless harness; real PICO-8 tests are skipped in CI)
         run: tools/.venv/bin/python -m pytest -q
 
-  prerelease:
-    # every merge (push) to master that passes the checks gets a prerelease
+  release:
+    # every push to master that passes the checks gets a prerelease pre-<run>;
+    # pushing a version tag (git tag v1.0.0 && git push origin v1.0.0) gets a
+    # full release, marked Latest
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: prerelease
+      group: release
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
@@ -65,13 +68,21 @@ jobs:
           tools/.venv/bin/python tools/.shrinko8/shrinko8.py peekaboo_parade.p8 dist/peekaboo_parade.p8.png --title "peekaboo parade"
       - name: Release notes (git-cliff)
         run: |
-          echo "TAG=pre-${{ github.run_number }}" >> "$GITHUB_ENV"
-          tools/.venv/bin/git-cliff --config cliff.toml --unreleased --tag "pre-${{ github.run_number }}" --strip header -o notes.md
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            # everything since the previous version tag (pre-<n> tags ignored)
+            tag=$GITHUB_REF_NAME
+            tools/.venv/bin/git-cliff --config cliff.toml --tag-pattern 'v[0-9].*' --current --strip header -o notes.md
+          else
+            tag=pre-$GITHUB_RUN_NUMBER
+            tools/.venv/bin/git-cliff --config cliff.toml --unreleased --tag "$tag" --strip header -o notes.md
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
           cat notes.md
-      - name: Create prerelease
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then set -- --latest --verify-tag; else set -- --prerelease; fi
           gh release create "$TAG" dist/peekaboo_parade.p8 dist/peekaboo_parade.p8.png \
-            --prerelease --target "$GITHUB_SHA" \
+            "$@" --target "$GITHUB_SHA" \
             --title "Peekaboo Parade $TAG" --notes-file notes.md

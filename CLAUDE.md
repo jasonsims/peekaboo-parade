@@ -18,6 +18,8 @@ are in README.md.
 - Conventional commits (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `chore:`…).
   Default branch is `master`. Every push to `master` that passes CI publishes a
   prerelease `pre-<run>` with the carts and git-cliff notes (`cliff.toml`).
+  Pushing a `v*` tag publishes a full release (marked Latest) whose notes cover
+  everything since the previous `v*` tag.
 
 ## Testing
 

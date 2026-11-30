@@ -13,9 +13,10 @@ A recorded playthrough of the whole level (by the test bot) is in [`shots/demo.m
 
 ## Play it
 
-Every merge to `master` publishes a prerelease with the carts
-(`peekaboo_parade.p8` and the cartridge image `peekaboo_parade.p8.png`) and
-notes on what changed. Grab the newest one from the repo's **Releases** page.
+The carts (`peekaboo_parade.p8` and the cartridge image
+`peekaboo_parade.p8.png`) are on the repo's **Releases** page. Version tags
+(`v1.0.0`…) are full releases, and the newest is marked **Latest**. Every merge
+to `master` also publishes a prerelease `pre-<n>` with notes on what changed.
 
 In PICO-8 (0.2.5 or newer, tested on 0.2.7):
 
