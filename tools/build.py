@@ -280,12 +280,16 @@ def build_map(rooms, legend, sprites, placed):
                                 put(tx + k, ty + j, placed[nm])
                 else:
                     sys.exit(f"unknown legend kind {kind} for {ch!r}")
-        autotile(grid, mx, my, placed)
+        autotile(grid, mx, my, placed, EDGE.get(ground, ""))
         meta.append((i, room))
     return grid, spots, meta
 
 
-def autotile(grid, mx, my, placed):
+# path edge fringe colour per ground (sprites path_t3, path_t7...)
+EDGE = {"forest": "3", "woods": "3", "snow": "7"}
+
+
+def autotile(grid, mx, my, placed, edge_suffix=""):
     """Edges for water and paths, at 8x8 resolution inside one room."""
     water = {placed[n] for n in ("water", "water2", "water_top", "lily")}
     path = {placed[n] for n in ("path", "path_p")}
@@ -322,7 +326,7 @@ def autotile(grid, mx, my, placed):
                 edge = [(0, -1, "path_t"), (0, 1, "path_b"), (-1, 0, "path_l"), (1, 0, "path_r")]
                 for dx, dy, n in edge:
                     if get(x + dx, y + dy, t) not in path:
-                        grid[my + y][mx + x] = placed[n]
+                        grid[my + y][mx + x] = placed[n + edge_suffix]
                         break
 
 

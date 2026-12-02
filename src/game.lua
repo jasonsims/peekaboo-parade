@@ -380,11 +380,12 @@ end
 
 function step_fx()
  if (p.wt%10~=0) return
- local f=fget(tile(p.x,p.y-1))
- if f&16>0 then
-  -- footprints in sand, snow, path
+ local f,ri=fget(tile(p.x,p.y-1)),room_of(p.x,p.y)
+ -- footprints in sand, snow, path
+ -- (not in the dusk woods: particles skip the tint)
+ if f&16>0 and ri~=8 then
   part(p.x-2+(p.wt\10%2)*3,p.y-1,0,0,90,6,
-   rdat[room_of(p.x,p.y)+1][1]==7 and 6 or 9)
+   (f&32==0 and rdat[ri+1][1]==7) and 6 or 9)
  elseif f&8>0 then
   -- flowers puff petals
   burst(p.x,p.y-2,3,2,{14,7,10},0.6,0.6)
@@ -713,7 +714,8 @@ end
 
 function shadow(x,y,w)
  fillp(0b1010010110100101.1)
- ovalfill(x-w,y-2,x+w-1,y+1,shade[rdat[room_of(x,y-2)+1][1]] or 1)
+ -- flag 32: path tiles
+ ovalfill(x-w,y-2,x+w-1,y+1,shade[fget(tile(x,y-2))&32>0 and 15 or rdat[room_of(x,y-2)+1][1]] or 1)
  fillp()
 end
 

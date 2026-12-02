@@ -102,3 +102,16 @@ def test_no_water_ripples_while_scrolling_between_rooms():
         p.step(1)
         new = p.lua("local n=0 for q in all(parts) do if q.k==9 and q.t<=1 then n+=1 end end return n")
         assert new == 0
+
+
+def test_footprints_on_paths_are_path_coloured_and_skip_the_dusk_woods():
+    def prints(ri, mx, my, way):
+        p = start_game()
+        x, y = ri % 3 * 128 + mx * 16 + 8, ri // 3 * 128 + my * 16 + 14
+        p.lua(f"p.x,p.y,rx,ry={x},{y},{ri % 3},{ri // 3} camx,camy=rx*128,ry*128 enter_room()")
+        p.step(30, way)
+        return p.lua("local s='' for q in all(parts) do if q.k==6 then s..=q.c..',' end end return s")
+
+    snow = prints(2, 1, 4, "r")  # snowhill's path: brown prints, not grey snow ones
+    assert snow and set(snow.rstrip(",").split(",")) == {"9"}
+    assert prints(8, 3, 1, "d") == ""  # particles skip the night tint, so none there

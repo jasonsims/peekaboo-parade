@@ -29,40 +29,40 @@ PPPPPPPP
 P..P..PP
 P.1...2P
 PP..P...
-P.......
-P..P.3.P
-PP...P.P
-PPP..PPP
+P...====
+P..P=3.P
+PP..=P.P
+PPP.=PPP
 
 room meadow 1 0 ground=meadow fx=1 animal=2 spot1=tallgrass spot2=tallgrass spot3=tallgrass
 TTTTTTTT
 T.,..,.T
 T.1,,.2T
 ..,,,,..
-.,,,,,,.
-T..,3,.T
-T,....,T
-TTT..TTT
+========
+T..=3,.T
+T,.=..,T
+TTT=.TTT
 
 room snowhill 2 0 ground=snow fx=2 animal=4 spot1=snowdrift spot2=snowman spot3=snowdrift
 SSSSSSSS
 S..S...S
 S.1..2.S
 .......S
-..S..R.S
-S...3..S
-S.R...SS
-SSS..SSS
+=====RSS
+S..3=..S
+S.R.=.SS
+SSS.=SSS
 
 room pond 0 1 ground=grass fx=3 animal=5 spot1=reeds spot2=reeds spot3=bush
-TTT..TTT
-T......T
-T.~~~.1T
-T.~w~...
-T.~~b...
-T.w~~.3T
-T2.....T
-TTT..TTT
+TTT.=TTT
+T...==.T
+T.~~~=1T
+T.~w~=..
+T.~~b===
+T.w~~=3T
+T2..==.T
+TTT.=TTT
 
 room home 1 1 ground=grass fx=0 animal=1 spot1=bush
 TTT==TTT
@@ -75,20 +75,20 @@ T,T.==.T
 TTT==TTT
 
 room orchard 2 1 ground=grass fx=6 animal=6 spot1=basket spot2=haystack spot3=bush
-TTT..TTT
-T.A..A.T
-T..1...T
-..A..A2T
-.......T
-T.A3.A.T
-T......T
-TTT..TTT
+TTT.=TTT
+T.A.=A.T
+T..1=..T
+..A.=A2T
+=====..T
+T.A3=A.T
+T...=..T
+TTT.=TTT
 
 room beach 0 2 ground=sand fx=4 animal=8 spot1=sandcastle spot2=sandcastle spot3=tallgrass
-LLL..LLL
-~~.....L
-~~..1..L
-~~......
+LLLbbLLL
+~~.b...L
+~~.b1..L
+~~.bbbbb
 ~~..2...
 ~~~....L
 ~~~~.3.L
@@ -98,17 +98,17 @@ room garden 1 2 ground=grass fx=0 animal=7 spot1=haystack spot2=mud spot3=bush
 TTT==TTT
 Tvv==vvT
 Tvv==v1T
-........
+========
 ...2....
 TFF..FFT
 T.3....T
 TTTTTTTT
 
 room woods 2 2 ground=woods fx=5 animal=9 spot1=mushroom spot2=leafpile spot3=mushroom
-PPP..PPP
-P.T...TP
-P..1.T.P
-....T..P
+PPP.=PPP
+P.T.=1TP
+P..==T.P
+====T..P
 ..T..2.P
 P.3..T.P
 PT...T.P

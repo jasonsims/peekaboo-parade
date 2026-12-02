@@ -61,6 +61,11 @@ Each of the 8 outer areas has a theme and 3 hiding spots. Which spot holds the
 friend is **shuffled every game**, so replays are new hide-and-seek rounds and
 the child can't just memorise the answers.
 
+Every area has a path (a boardwalk on the beach) running through it to each of
+its exits. Playtesting showed that a gap in the tree wall alone isn't enough: a
+child would wander a room without finding the way out. The path is the "road"
+to follow.
+
 ### Session loop
 Title → home (tutorial puppy) → explore → find all 9 → fireworks + fanfare
 → "You found everyone!" card with the star total → any button = new shuffled game.

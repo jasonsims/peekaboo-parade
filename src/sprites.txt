@@ -1013,7 +1013,7 @@ bbbbbbbb
 33333333
 33333333
 
-:path 8x8 flags=16
+:path 8x8 flags=48
 ffffffff
 ffffffff
 ffffffff
@@ -1023,7 +1023,7 @@ ffffffff
 ffffffff
 ffffffff
 
-:path_p 8x8 flags=16
+:path_p 8x8 flags=48
 ffffffff
 ffffffff
 fff4ffff
@@ -1033,7 +1033,7 @@ ffffff9f
 ffffffff
 ffffffff
 
-:path_t 8x8 flags=16
+:path_t 8x8 flags=48
 bbbbbbbb
 fbbfbbbf
 ffffffff
@@ -1043,7 +1043,7 @@ ffff4fff
 ffffffff
 ffffffff
 
-:path_b 8x8 flags=16
+:path_b 8x8 flags=48
 ffffffff
 ffffffff
 fffffff9
@@ -1053,7 +1053,7 @@ ffffffff
 bffbffbf
 bbbbbbbb
 
-:path_l 8x8 flags=16
+:path_l 8x8 flags=48
 bfffffff
 bbffffff
 bfffffff
@@ -1063,7 +1063,7 @@ bfffffff
 bfffffff
 bbffffff
 
-:path_r 8x8 flags=16
+:path_r 8x8 flags=48
 fffffffb
 ffffffbb
 fffffffb
@@ -1072,6 +1072,16 @@ fffffffb
 fff4fffb
 ffffffbb
 fffffffb
+
+# path edges for the dark woods and the snow: the fringe takes the ground colour
+:path_t3 8x8 flags=48 from=path_t swap=b3
+:path_b3 8x8 flags=48 from=path_b swap=b3
+:path_l3 8x8 flags=48 from=path_l swap=b3
+:path_r3 8x8 flags=48 from=path_r swap=b3
+:path_t7 8x8 flags=48 from=path_t swap=b7
+:path_b7 8x8 flags=48 from=path_b swap=b7
+:path_l7 8x8 flags=48 from=path_l swap=b7
+:path_r7 8x8 flags=48 from=path_r swap=b7
 
 :sand 8x8 flags=16
 ffffffff
