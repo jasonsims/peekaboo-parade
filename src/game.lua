@@ -375,6 +375,9 @@ function upd_player()
   end
  end
  local ri=room_of(p.x,p.y-3)
+ -- go up before the face bar can cover
+ -- more than ~2/3 of the kid in a top exit
+ if (ry>0 and p.y-camy<18 and abs(p.x-camx-64)<16) ri-=3
  if (ri~=ry*3+rx) start_trans(ri%3,ri\3)
 end
 
@@ -407,7 +410,9 @@ function upd_trans()
  k=k*k*(3-2*k)
  camx=tr.fx+tr.dx*128*k
  camy=tr.fy+tr.dy*128*k
- local nx,ny=p.x+tr.dx*0.6,p.y+tr.dy*0.7
+ -- up from y 18 to the bottom of the room
+ -- above; down to y 40, clear of the bar
+ local nx,ny=p.x+tr.dx*0.6,p.y+tr.dy*(tr.dy<0 and 1.3 or 1.2)
  if (not hit(nx,ny)) p.x,p.y=nx,ny
  p.wt=(p.wt+1)%0x7080
  add(hist,{p.x,p.y},1)

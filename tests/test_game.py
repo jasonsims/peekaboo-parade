@@ -115,3 +115,30 @@ def test_footprints_on_paths_are_path_coloured_and_skip_the_dusk_woods():
     snow = prints(2, 1, 4, "r")  # snowhill's path: brown prints, not grey snow ones
     assert snow and set(snow.rstrip(",").split(",")) == {"9"}
     assert prints(8, 3, 1, "d") == ""  # particles skip the night tint, so none there
+
+
+def test_the_face_bar_never_hides_the_kid_in_a_top_exit():
+    # a playtester stood in a top exit, fully under the face bar, and
+    # thought everyone was lost: going up starts while at least a third of
+    # the kid still shows below the bar, and coming down lands them clear
+    p = start_game()
+    p.lua("for i in all({1,2,3}) do find(anims[i]) end")
+    p.step(60)
+    for ri in range(3, 9):  # every room with a room above it
+        for lx in range(53, 76, 3):  # anywhere across the opening
+            up = ri - 3  # start at the bottom exit of the room above
+            x, y = up % 3 * 128 + lx, up // 3 * 128 + 118
+            p.lua(f"p.x,p.y,rx,ry={x},{y},{up % 3},{up // 3} camx,camy=rx*128,ry*128 trans=nil enter_room()")
+            if p.lua("return hit(p.x,p.y)"):
+                continue
+            for way, dest in (("d", ri), ("u", up)):
+                for _ in range(120):
+                    p.step(1, way)
+                    if p.g.trans is None:
+                        assert p.g.p["y"] - p.g.camy >= 17, (ri, lx, way)  # 5+ of 16px below the 12px bar
+                    if p.g.trans is None and p.g.ry * 3 + p.g.rx == dest and (way == "u" or p.g.p["y"] % 128 < 100):
+                        break
+                while p.g.trans is not None:
+                    p.step(1, "")
+                assert p.lua("return room_of(p.x,p.y-3)") == dest, (ri, lx, way)
+                assert p.g.p["y"] - p.g.camy >= (28 if way == "d" else 17), (ri, lx, way)
