@@ -39,6 +39,15 @@ function _init()
   rdat[i]=split(rdat[i])
  end
  music_on=true
+ -- onesie colours (blue, green, pink,
+ -- red, purple): the mirror in the
+ -- house picks one, and it's saved
+ cartdata("peekaboo_parade")
+ kcol,kpals=dget(0),{}
+ for s in all(split("12,1|11,3|14,2|8,2|13,1","|")) do
+  local v=split(s)
+  add(kpals,{[12]=v[1],[1]=v[2]})
+ end
  menuitem(1,"music on/off",function()
   music_on=not music_on
   music(music_on and 0 or -1,0,3)
@@ -54,6 +63,8 @@ function new_game()
  parts,hist,anims,spots,parade,amb,fx_star={},{},{},{},{},{},{}
  found,score,shown=0,0,0
  idle_t,hint_t,call_t,party,bump_cd,armed=0,0,0,nil,0
+ inside,door_t,mir_on=false,0
+ ball={x=88,y=84,vx=0,vy=0,z=0,vz=0}
  for s in all(split("0,2,2,130,6;0,6,2,132,4;0,5,5,110,1;1,2,2,128,1;1,6,2,128,1;1,4,5,128,1;2,2,2,134,6;2,5,2,136,1;2,3,5,134,6;3,6,2,138,1;3,6,5,110,1;3,1,6,138,1;4,5,3,110,1;5,3,2,140,3;5,6,3,142,2;5,3,5,110,1;6,4,2,162,0;6,4,4,162,0;6,5,6,128,1;7,6,2,142,2;7,3,4,160,7;7,2,6,110,1;8,5,1,164,2;8,5,4,166,5;8,2,5,164,2",";")) do
   local v=split(s)
   local ri=v[1]
@@ -106,6 +117,9 @@ function tile(x,y)
 end
 
 function solid(x,y)
+ -- in the house: walls all round, and
+ -- the doorway in the middle at the bottom
+ if (inside) return x<7 or x>120 or y<53 or y>125 and abs(x-64)>10
  if (x<0 or y<0 or x>=384 or y>=384) return true
  -- rooms only connect through the
  -- openings in the middle of each edge
@@ -128,7 +142,7 @@ function hit(x,y)
  for px=x-5,x+4,4.5 do
   if (solid(px,y-5) or solid(px,y-1)) return true
  end
- return spot_at(x,y)
+ return not inside and spot_at(x,y)
 end
 
 function try(dx,dy)
@@ -183,7 +197,7 @@ end
 
 function hidden_here()
  for a in all(anims) do
-  if (a.st==0 and a.spot.ri==room_of(p.x,p.y-3)) return a
+  if (a.st==0 and not inside and a.spot.ri==room_of(p.x,p.y-3)) return a
  end
 end
 
@@ -276,9 +290,10 @@ function _update60()
   if (tt>20 and btnp()>0) new_game() sfx(14)
   return
  end
+ if (door_t>0) door_t-=1
  if trans then upd_trans() else upd_player() end
  upd_anims()
- upd_spots()
+ if inside then upd_house() else upd_spots() end
  upd_parts()
  upd_amb()
  -- patience hint
@@ -362,10 +377,13 @@ function upd_player()
  walk(dx,dy)
  if p.x~=ox or p.y~=oy then
   p.wt=(p.wt+1)%0x7080
-  add(hist,{p.x,p.y},1)
-  if (#hist>140) deli(hist)
-  step_fx()
- elseif bump_cd==0 and not spot_hit then
+  -- (the parade waits outside the house)
+  if not inside then
+   add(hist,{p.x,p.y},1)
+   if (#hist>140) deli(hist)
+   step_fx()
+  end
+ elseif bump_cd==0 and not spot_hit and not inside then
   bump_cd=24
   local bx,by=p.x+dx*7,p.y-3+dy*5
   local f=fget(tile(bx,by))
@@ -377,6 +395,13 @@ function upd_player()
    sfx(16)
   end
  end
+ if inside then
+  if (p.y>126) go_house(false)
+  return
+ end
+ -- walk up into the front door (not at
+ -- the end: the party is outside)
+ if (dy<0 and abs(p.x-160)<6 and p.y<184 and found<9) go_house(true) return
  local ri=room_of(p.x,p.y-3)
  -- go up before the face bar can cover
  -- more than ~2/3 of the kid in a top exit
@@ -397,6 +422,51 @@ function step_fx()
   burst(p.x,p.y-2,3,2,{14,7,10},0.6,0.6)
  else
   part(p.x+rnd(4)-2,p.y-1,0,-0.2,12,7,6)
+ end
+end
+
+-- in or out of the house at home
+function go_house(i)
+ inside,door_t,parts,mir_on=i,12,{},true
+ sfx(22,2)
+ if i then
+  p.x,p.y,p.d=64,121,2
+ else
+  p.x,p.y,p.d=160,186,3
+ end
+end
+
+function upd_house()
+ -- walk up to the mirror (or call in
+ -- front of it) for a new onesie colour
+ local at=p.y<61 and abs(p.x-96)<9
+ if at and (not mir_on or btnp(4) or btnp(5)) then
+  kcol=(kcol+1)%#kpals
+  dset(0,kcol)
+  sfx(24,2)
+  burst(96,28,12,2,{7,12,14,10},1)
+ end
+ mir_on=at
+ -- walk into the ball to kick it
+ local b=ball
+ local d=dist(b.x,b.y,p.x,p.y)
+ if d<9 then
+  d=max(d,1)
+  b.vx,b.vy=(b.x-p.x)/d*2.2,(b.y-p.y)/d*2.2
+  if (b.z<1) b.vz=1.6 sfx(23,2)
+ end
+ b.x+=b.vx b.y+=b.vy
+ if b.x<11 or b.x>117 then
+  b.vx*=-0.8 b.x=mid(11,b.x,117)
+ end
+ if b.y<56 or b.y>122 then
+  b.vy*=-0.8 b.y=mid(56,b.y,122)
+ end
+ b.vx*=0.98 b.vy*=0.98
+ b.vz-=0.12 b.z+=b.vz
+ if b.z<0 then
+  -- bounce, smaller each time
+  b.z,b.vz=0,b.vz<-0.6 and -b.vz*0.55 or 0
  end
 end
 
@@ -643,6 +713,23 @@ function _draw()
   draw_title()
   return
  end
+ if inside then
+  draw_house()
+ else
+  draw_world()
+ end
+ camera()
+ clip()
+ if door_t>0 then
+  -- doorway: black, then fade in
+  fillp(door_t>8 and 0 or door_t>4 and 0x5a5a.8 or 0x7d7d.8)
+  rectfill(0,0,127,127,0)
+  fillp()
+ end
+ draw_hud()
+end
+
+function draw_world()
  -- clearing to the ground colour is much
  -- cheaper than filling it (cpu at 60fps)
  local ri=ry*3+rx
@@ -668,9 +755,49 @@ function _draw()
  draw_actors()
  draw_rooms(true)
  draw_air()
- camera()
+end
+
+-- the room is drawn from a list of shapes
+-- (r rect, o oval, c circle, l line, f fill
+-- pattern): far fewer tokens than calls
+dr={r=rectfill,o=ovalfill,c=circfill,l=line,f=fillp}
+function draw_house()
+ -- wood floor
+ cls(9)
+ for i=0,9 do
+  local y=46+i*8
+  line(0,y,127,y,4)
+  for x=i%2*24,127,48 do line(x,y,x,y+7,4) end
+ end
+ -- striped wallpaper and skirting, window,
+ -- rug, side walls, the doorway out, mirror
+ for s in all(split("f,0x7777|r,0,0,127,43,0xfe|f,0|r,0,43,127,45,4|l,0,46,127,46,2|r,14,17,40,37,4|r,16,19,38,35,12|c,22,24,3,7|c,26,23,3,7|l,27,19,27,35,4|l,16,27,38,27,4|o,28,66,100,104,8|o,34,70,94,100,14|r,0,46,5,127,2|r,122,46,127,127,2|r,0,124,127,127,2|r,54,120,74,127,8|r,83,13,109,45,4|r,85,15,107,43,9|r,87,17,105,41,6","|")) do
+  local v=split(s)
+  dr[v[1]](unpack(v,2))
+ end
+ -- the kid in the mirror
+ clip(87,17,19,25)
+ ospr(p.d==3 and 10 or 6,p.x-8,22,p.d==0,kpals[kcol+1])
+ line(89,34,98,25,7)
  clip()
- draw_hud()
+ -- ball and kid, back to front
+ local b=ball
+ if (b.y<p.y) draw_ball()
+ draw_player()
+ if (b.y>=p.y) draw_ball()
+ draw_air()
+end
+
+function draw_ball()
+ local b=ball
+ local x,y=b.x,b.y-5-b.z
+ fillp(0b1010010110100101.1)
+ ovalfill(b.x-4,b.y-1,b.x+3,b.y+1,2)
+ fillp()
+ circfill(x,y,5,0)
+ circfill(x,y,4,8)
+ rectfill(x-4,y,x+4,y,7)
+ pset(x-2,y-2,7)
 end
 
 function room_tint(ri,on)
@@ -710,20 +837,22 @@ function clp(x,y,w,h)
  clip(x,y,max(x2-x,0),max(y2-y,0))
 end
 
-function ospr(n,x,y,fx)
+function ospr(n,x,y,fx,c)
  pal(blk)
  spr(n,x-1,y,2,2,fx)
  spr(n,x+1,y,2,2,fx)
  spr(n,x,y-1,2,2,fx)
  spr(n,x,y+1,2,2,fx)
  pal(idpal)
+ pal(c or idpal)
  spr(n,x,y,2,2,fx)
+ pal(idpal)
 end
 
 function shadow(x,y,w)
  fillp(0b1010010110100101.1)
  -- flag 32: path tiles
- ovalfill(x-w,y-2,x+w-1,y+1,shade[fget(tile(x,y-2))&32>0 and 15 or rdat[room_of(x,y-2)+1][1]] or 1)
+ ovalfill(x-w,y-2,x+w-1,y+1,inside and 2 or shade[fget(tile(x,y-2))&32>0 and 15 or rdat[room_of(x,y-2)+1][1]] or 1)
  fillp()
 end
 
@@ -809,7 +938,7 @@ function draw_player()
  if (call_t>10 or (party and party%40<20)) n,fx=40,false
  local bob=(ph%2==1) and 1 or 0
  shadow(p.x,p.y,5)
- ospr(n,p.x-8,p.y-16-bob,fx)
+ ospr(n,p.x-8,p.y-16-bob,fx,kpals[kcol+1])
 end
 
 function draw_critter(c)
@@ -897,7 +1026,7 @@ function draw_hud()
   if (f.t>0) spr(240,f.x-4,f.y-4)
  end
  -- which way to go?
- if hint_t>0 and (hint_t\15)%2==0 or hint_t>60 then
+ if (hint_t>0 and (hint_t\15)%2==0 or hint_t>60) and not inside then
   local dx,dy=hint_dir()
   if dx then
    local b=sin(fr/30)*2
@@ -974,7 +1103,7 @@ function draw_title()
   local wt=tt+i*5
   shadow2(x+8,78)
   if i==0 then
-   ospr((tt\8)%2==0 and 14 or 38,x,62,false)
+   ospr((tt\8)%2==0 and 14 or 38,x,62,false,kpals[kcol+1])
   else
    local a=adat[i]
    local z=abs(sin(wt/a[6]/2))*a[5]
@@ -1318,9 +1447,9 @@ __sfx__
 000307001864024640396303c620396203c6103961000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 00090000244400000024440000002444000000284402844028440000002b4402b4402b4400000028440000002b4402b4402b4402b440304403044030440304403044030440304403043030425000000000000000
 00090000180401804018040180401c0401c0401c0401c0401f0401f0401f0401f0401804018040180401804013040130401304013040180401804018040180401804018040180401803018025000000000000000
-001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00030500240402b030000002803030035000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+00020400180511f050240402b03500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+000308002b0403004034040370403c030370303c0253f015000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

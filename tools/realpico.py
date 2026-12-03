@@ -100,6 +100,18 @@ p.x,p.y=160,200
 __run(70,8,"scroll")
 __shot("scroll")
 __run(20,0,"scroll")
+-- into the house: kick the ball, the mirror, back out
+new_game()
+p.x,p.y=160,196
+__run(40,4,"house")
+p.x,p.y=70,85
+__run(14,2,"house")
+p.x,p.y=96,70
+__run(20,4,"house")
+__shot("house")
+p.x=64
+__run(90,8,"house")
+__shot("house_out")
 -- night woods with a full parade, then the finale
 for i=1,8 do find(anims[i]) end
 __run(70,0,"parade")

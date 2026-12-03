@@ -40,6 +40,7 @@ and break the cart).
 |---|---|
 | **Arrows / d-pad** | walk. Walking *into* a bush, haystack or snowman looks inside it |
 | **❎ or 🅾️ (X / Z)** | call out "where are you?". If a friend is hiding in this area, it answers with its voice and its spot wiggles. If nobody's hiding here, your parade sings, one friend after another, and an arrow points to an area where someone still is |
+| **Up into the house's door** | go inside to play: kick the ball, and walk up to the mirror (or call in front of it) to change your onesie colour. The game remembers it. Out through the doorway at the bottom |
 | **Any button** | start (on the title screen) |
 | **Pause menu** | music on/off |
 

@@ -40,7 +40,7 @@ are in README.md.
 
 ## PICO-8 constraints and gotchas
 
-- Budgets: tokens 6395/8192. CPU: the game runs at 60fps (`_update60`); keep
+- Budgets: tokens 7121/8192. CPU: the game runs at 60fps (`_update60`); keep
   `stat(1)` ≤ 0.45 in realpico (0.5 = the full 60fps frame). The worst case is
   the finale in the night woods (~0.41).
 - Real PICO-8 rejects `if (c) return a return b` on one line, which z8lua

@@ -76,6 +76,14 @@ c3 - c3 - c3 - e3 = = - g3 = = - e3 - g3 = = = c4 = = = = = = c4..3 c4..2.> - - 
 
 sfx 21 fanfare_bass speed=9 wave=0 vol=4
 c2 = = = e2 = = = g2 = = = c2 = = = g1 = = = c2 = = = = = = c2..3 c2..2.> - - -
+sfx 22 door speed=3 wave=0 vol=4
+c3 g3..3 - e3..3 c4..3.>
+
+sfx 23 boing speed=2 wave=0 vol=5
+c2.0.5.s g2 c3..4 g3..3.>
+
+sfx 24 shimmer speed=3 wave=0 vol=4
+g3 c4 e4 g4 c5..3 g4..3 c5..2.> d#5..1.>
 
 # ---------------------------------------------------------------- tune
 # bars: C G | Am F | C G | F G C

@@ -142,3 +142,67 @@ def test_the_face_bar_never_hides_the_kid_in_a_top_exit():
                     p.step(1, "")
                 assert p.lua("return room_of(p.x,p.y-3)") == dest, (ri, lx, way)
                 assert p.g.p["y"] - p.g.camy >= (28 if way == "d" else 17), (ri, lx, way)
+
+
+def walk_into_the_house(p):
+    p.lua("p.x,p.y=160,196")
+    for _ in range(40):
+        p.step(1, "u")
+        if p.g.inside:
+            return
+    raise AssertionError("never got through the front door")
+
+
+def test_friends_wait_outside_the_house_and_follow_again_after():
+    p = start_game()
+    p.lua("find(anims[1]) find(anims[2])")
+    p.step(300)  # the bunny runs over from the meadow
+    walk_into_the_house(p)
+    waiting = [(a["x"], a["y"]) for a in (p.g.anims[1], p.g.anims[2])]
+    p.step(60, "r")  # run about inside, and along the bottom wall: only the
+    p.step(40, "d")  # doorway goes out, there's no room scroll, nobody follows
+    assert p.g.inside and p.g.trans is None and p.g.rx == 1 and p.g.ry == 1
+    assert [(a["x"], a["y"]) for a in (p.g.anims[1], p.g.anims[2])] == waiting
+    p.lua("p.x,p.y=64,110")
+    p.step(30, "d")  # out through the doorway at the bottom
+    assert not p.g.inside
+    assert p.lua("return room_of(p.x,p.y-3)") == 4 and p.g.p["y"] > 181  # on the doorstep
+    p.step(40, "d")
+    assert p.g.anims[1]["y"] > waiting[0][1]  # the parade comes along again
+
+
+def test_the_house_has_no_door_once_everyone_is_found():
+    p = start_game()
+    p.lua("for a in all(anims) do find(a) end")
+    p.step(10)
+    p.lua("p.x,p.y=160,196")
+    p.step(40, "u")
+    assert not p.g.inside  # the party happens outside
+
+
+def test_kicking_the_ball_keeps_it_in_the_room():
+    p = start_game()
+    walk_into_the_house(p)
+    p.lua("ball.x,ball.y=64,90 p.x,p.y=64,104")
+    p.step(10, "u")  # walk up into it
+    assert p.g.ball["vy"] < -1 and p.g.ball["z"] > 0  # kicked away, bouncing
+    p.lua("p.x,p.y=20,120")  # out of its way
+    for _ in range(300):
+        p.step(1)
+        b = p.g.ball
+        assert 11 <= b["x"] <= 117 and 56 <= b["y"] <= 122 and b["z"] >= 0
+    assert abs(p.g.ball["vx"]) + abs(p.g.ball["vy"]) < 0.1  # rolls to a stop
+
+
+def test_the_mirror_changes_the_onesie_and_the_cart_remembers():
+    p = start_game()
+    walk_into_the_house(p)
+    start = p.g.kcol
+    p.lua("p.x,p.y=96,80")
+    p.step(40, "u")  # walk up to the mirror: one change, not one per frame
+    assert p.g.kcol == (start + 1) % 5
+    p.step(1, "x")  # a button press in front of it changes it again
+    assert p.g.kcol == (start + 2) % 5
+    assert p.lua("return dget(0)") == p.g.kcol
+    p.lua("new_game()")  # a new game keeps it, and _init() reads it back
+    assert p.g.kcol == (start + 2) % 5

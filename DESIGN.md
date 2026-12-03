@@ -66,6 +66,17 @@ its exits. Playtesting showed that a gap in the tree wall alone isn't enough: a
 child would wander a room without finding the way out. The path is the "road"
 to follow.
 
+### The house (a place to play)
+Asked what would make the game better, the playtester said "going into the
+house", and that he'd "play" in there. Walking up into the front door at home
+goes inside, a room of its own (not part of the 3×3 map). The friends wait on
+the doorstep so it isn't crowded, and follow again on the way out. Inside there
+is no searching, just toys: a ball to kick around, and a mirror that changes
+the onesie colour (blue, green, pink, red, purple) when you walk up to it or
+call in front of it. The colour is saved on the cart, so it's still yours next
+time, title screen included. The door stays shut once all nine are found,
+because the party happens outside.
+
 ### Session loop
 Title → home (tutorial puppy) → explore → find all 9 → fireworks + fanfare
 → "You found everyone!" card with the star total → any button = new shuffled game.
