@@ -25,13 +25,6 @@ jobs:
           cache-dependency-path: tools/requirements.txt
       - name: Set up tooling
         run: PYTHON=python tools/setup.sh
-      - name: Committed cart matches src/
-        run: |
-          tools/.venv/bin/python tools/build.py
-          git diff --exit-code -- peekaboo_parade.p8 || {
-            echo "::error::peekaboo_parade.p8 is out of date: run tools/build.py and commit it"
-            exit 1
-          }
       - name: Lint
         run: tools/lint.sh
       - name: Test (headless harness; real PICO-8 tests are skipped in CI)

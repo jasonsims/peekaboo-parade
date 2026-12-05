@@ -15,7 +15,7 @@ touch "$out/.nojekyll" # plain files, no Jekyll build on Pages
 echo "exported $out/index.html (open it in a browser to try it)"
 [ "${1:-}" = --publish ] || exit 0
 
-git diff --quiet HEAD -- src peekaboo_parade.p8 ||
+git diff --quiet HEAD -- src ||
   echo "warning: publishing uncommitted changes to src/" >&2
 src=$(git rev-parse --short HEAD)
 gitdir=$(git rev-parse --absolute-git-dir)

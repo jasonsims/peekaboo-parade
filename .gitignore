@@ -7,7 +7,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# generated: carts for sharing, test screenshots
+# generated: the cart (tools/build.py), carts for sharing, test screenshots
+/peekaboo_parade.p8
 dist/
 shots/real/
 shots/scenes/

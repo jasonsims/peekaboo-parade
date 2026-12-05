@@ -9,8 +9,8 @@ are in README.md.
 - `src/` is the source of truth: `game.lua` (code), `sprites.txt` (pixel art as
   hex text), `rooms.txt` (the 9 rooms), `audio.txt` (sfx/music as note names),
   `label.txt` (cart label).
-- `tools/build.py` packs `src/` into `peekaboo_parade.p8`. Never hand-edit the
-  `.p8`. Commit the rebuilt cart with the source change: CI fails if it differs.
+- `tools/build.py` packs `src/` into `peekaboo_parade.p8`, a build artifact
+  (gitignored, never hand-edited). The tools that use it build it first.
 - In `game.lua`, `@name` becomes a sprite number, `$name` an sfx number, and
   `@@spots`/`@@rooms` generated data (all done by `build.py`).
 - `tools/setup.sh` once, then `tools/make.sh` (build + label + `dist/` carts +

@@ -92,12 +92,11 @@ tools/web.sh        # export the browser version to dist/web/ (--publish: push i
 The browser version needs the real PICO-8 to export, so CI can't update it.
 Run `tools/web.sh --publish` after changing the game.
 
-Commit the rebuilt `peekaboo_parade.p8` with your source changes: CI fails if it
-doesn't match `src/`.
+`peekaboo_parade.p8` isn't committed: run `tools/build.py` (plain Python, no
+setup needed) to make it from a fresh clone. CI builds it for each release.
 
 > If you edit sprites or the map in PICO-8's built-in editors, the next
-> `build.py` will overwrite those edits. Either keep editing the text sources,
-> or stop using the build and treat the `.p8` as the source from then on.
+> `build.py` will overwrite those edits, so keep editing the text sources.
 
 ### Tests
 
