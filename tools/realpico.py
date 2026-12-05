@@ -72,6 +72,9 @@ function __cpu(tag)
  printh("@cpu "..tag.." "..__maxc.." "..__maxw)
 end
 _init()
+-- start every run with the tutorial
+-- puppy: .pico8home keeps cart data
+dset(1,0)
 __SCRIPT__
 for t in all(__tagl) do printh("@cpu_tag "..t.." "..__tags[t]) end
 printh("@cpu total "..__maxc.." "..__maxw)

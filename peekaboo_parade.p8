@@ -65,7 +65,7 @@ function new_game()
  idle_t,hint_t,call_t,party,bump_cd,armed=0,0,0,nil,0
  inside,door_t,mir_on=false,0
  ball={x=88,y=84,vx=0,vy=0,z=0,vz=0}
- for s in all(split("0,2,2,130,6;0,6,2,132,4;0,5,5,110,1;1,2,2,128,1;1,6,2,128,1;1,4,5,128,1;2,2,2,134,6;2,5,2,136,1;2,3,5,134,6;3,6,2,138,1;3,6,5,110,1;3,1,6,138,1;4,5,3,110,1;4,2,5,110,1;4,6,6,140,3;5,3,2,140,3;5,6,3,142,2;5,3,5,110,1;6,4,2,162,0;6,4,4,162,0;6,5,6,128,1;7,6,2,142,2;7,3,4,160,7;7,2,6,110,1;8,5,1,164,2;8,5,4,166,5;8,2,5,164,2",";")) do
+ for s in all(split("0,2,2,130,6;0,6,2,132,4;0,5,5,110,1;1,2,2,128,1;1,6,2,128,1;1,4,5,128,1;2,2,2,134,6;2,5,2,136,1;2,3,5,134,6;3,6,2,138,1;3,6,5,110,1;3,1,6,138,1;4,5,3,110,1;4,3,5,110,1;4,6,6,140,3;5,3,2,140,3;5,6,3,142,2;5,3,5,110,1;6,4,2,162,0;6,4,4,162,0;6,5,6,128,1;7,6,2,142,2;7,3,4,160,7;7,2,6,110,1;8,5,1,164,2;8,5,4,166,5;8,2,5,164,2",";")) do
   local v=split(s)
   local ri=v[1]
   add(spots,{
@@ -83,7 +83,8 @@ function new_game()
   end
   -- tutorial: until the puppy has been
   -- found 3 times, it's in the bush next
-  -- to the start (home's first spot)
+  -- to the start (home's first spot in
+  -- row-by-row order, see rooms.txt)
   local s=ri==4 and dget(1)<3 and c[1] or rnd(c)
   local d=adat[id]
   local a={id=id,n=d[1],n2=d[2],face=d[3],
@@ -250,7 +251,7 @@ end
 function find(a)
  a.st,a.t,a.sx,a.sy=1,0,a.x,a.y
  a.answer=nil
- if (a.id==1) dset(1,dget(1)+1)
+ if (a.id==1 and dget(1)<3) dset(1,dget(1)+1)
  found+=1
  idle_t,hint_t=0,0
  -- music has channels 0-1: voices

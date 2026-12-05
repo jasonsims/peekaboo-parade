@@ -64,13 +64,15 @@ T.w~~=3T
 T2..==.T
 TTT.=TTT
 
+# home's spot 1 is the tutorial bush: it must come first reading row by row,
+# and no other spot may sit in the kid's way straight down from the start
 room home 1 1 ground=grass fx=0 animal=1 spot1=bush spot2=bush spot3=basket
 TTT==TTT
 THH==,.T
 THH==..T
 .==..1..
 ========
-T,2.==,T
+T,.2==,T
 T,T.==3T
 TTT==TTT
 

@@ -80,7 +80,8 @@ function new_game()
   end
   -- tutorial: until the puppy has been
   -- found 3 times, it's in the bush next
-  -- to the start (home's first spot)
+  -- to the start (home's first spot in
+  -- row-by-row order, see rooms.txt)
   local s=ri==4 and dget(1)<3 and c[1] or rnd(c)
   local d=adat[id]
   local a={id=id,n=d[1],n2=d[2],face=d[3],
@@ -247,7 +248,7 @@ end
 function find(a)
  a.st,a.t,a.sx,a.sy=1,0,a.x,a.y
  a.answer=nil
- if (a.id==1) dset(1,dget(1)+1)
+ if (a.id==1 and dget(1)<3) dset(1,dget(1)+1)
  found+=1
  idle_t,hint_t=0,0
  -- music has channels 0-1: voices
