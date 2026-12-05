@@ -396,9 +396,10 @@ function upd_player()
   if (p.y>126) go_house(false)
   return
  end
- -- walk up into the front door (not at
- -- the end: the party is outside)
- if (dy<0 and abs(p.x-160)<6 and p.y<184 and found<9) go_house(true) return
+ -- walk up into the front door, only
+ -- from the doorstep (not at the end:
+ -- the party is outside)
+ if (dy<0 and abs(p.x-160)<6 and abs(p.y-180)<4 and found<9) go_house(true) return
  local ri=room_of(p.x,p.y-3)
  -- go up before the face bar can cover
  -- more than ~2/3 of the kid in a top exit

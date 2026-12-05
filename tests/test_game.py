@@ -171,6 +171,14 @@ def test_friends_wait_outside_the_house_and_follow_again_after():
     assert p.g.anims[1]["y"] > waiting[0][1]  # the parade comes along again
 
 
+def test_the_front_door_is_only_at_the_house():
+    # walking up in line with the door in the meadow above used to go inside
+    p = start_game()
+    p.lua("p.x,p.y,rx,ry=160,100,1,0 camx,camy=128,0 trans=nil enter_room()")
+    p.step(20, "u")
+    assert not p.g.inside
+
+
 def test_the_house_has_no_door_once_everyone_is_found():
     p = start_game()
     p.lua("for a in all(anims) do find(a) end")
