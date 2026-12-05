@@ -7,9 +7,12 @@ tall grass, snowdrifts and sandcastles. Bump into a hiding spot to look inside.
 When you find a friend it pops out, gives you stars, and joins the parade that
 follows you around. Find all nine for fireworks.
 
-![title](shots/label.png)
+**[▶ Play it in your browser](https://jasonsims.github.io/peekaboo-parade/)**
+(works on phones and tablets too, nothing to install)
 
-A recorded playthrough of the whole level (by the test bot) is in [`shots/demo.mp4`](shots/demo.mp4).
+![Finding the puppy, the parade growing, and the fireworks at the end](shots/demo.gif)
+
+A recorded playthrough of the whole game (by the test bot) is in [`shots/demo.mp4`](shots/demo.mp4).
 
 ## Play it
 
@@ -86,10 +89,13 @@ tools/make.sh       # build, refresh the label, export carts to dist/, lint, tes
 tools/lint.sh       # lint only (--fix applies ruff's safe fixes and formatting)
 tools/play.sh       # build and open in PICO-8
 tools/web.sh        # export the browser version to dist/web/ (--publish: push it to GitHub Pages)
+tools/itch.sh       # export itch.io builds to dist/itch/ (--push user/game: upload them with butler)
 ```
 
-The browser version needs the real PICO-8 to export, so CI can't update it.
-Run `tools/web.sh --publish` after changing the game.
+The browser version and the itch.io builds need the real PICO-8 to export, so
+CI can't update them. Run `tools/web.sh --publish` (and `tools/itch.sh --push`)
+after changing the game. [docs/publishing.md](docs/publishing.md) covers every
+place the game is published and how to update each one.
 
 Commit the rebuilt `peekaboo_parade.p8` with your source changes: CI fails if it
 doesn't match `src/`.
@@ -139,7 +145,7 @@ and renders real frames.
 | `preview.py zoo/world` | sprite zoo with outlines, and a whole-world map |
 | `label.py` | renders the title screen into the cart label (`src/label.txt`) |
 
-Budget right now: **6333 / 8192 tokens**, 14 free 8×8 sprite cells.
+Budget right now: **7121 / 8192 tokens**.
 
 ## Ideas for next
 * Test it with an actual 5-year-old. That matters more than anything else here.
