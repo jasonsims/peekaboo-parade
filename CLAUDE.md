@@ -1,8 +1,8 @@
 # Peekaboo Parade
 
 A PICO-8 top-down hide-and-seek game for young kids (roughly 4 to 6). You
-explore a 3×3 world, find 9 hidden animals, and they follow you in a parade. The research and design rationale is in DESIGN.md; play/tooling docs
-are in README.md.
+explore a 3×3 world, find 9 hidden animals, and they follow you in a parade. The research and design rationale is in DESIGN.md; how to play is in
+README.md.
 
 ## Layout and workflow
 
@@ -43,6 +43,11 @@ are in README.md.
   (`pico8 -x`) when it's on PATH: scripted input, screen dumps, CPU meter.
   PICO-8 0.2.7 is installed locally at `~/.local/opt/pico-8`. It's commercial,
   so never in CI.
+- Harness tools: `autoplay.py --check` (reachability flood-fill),
+  `autoplay.py --seed N [--video x.mp4]` (a bot plays to the end), `fuzz.py`
+  (random button mashing), `scenes.py` (screenshots of set moments),
+  `preview.py zoo|world out.png` (sprite sheet / whole-world map, e.g.
+  `shots/world.png`), `label.py` (renders the title into `src/label.txt`).
 - Behaviour bugs get a regression test in `tests/test_game.py`.
 - Audio has never been heard by a person. Tests only check which sfx play on
   which channel.
