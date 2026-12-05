@@ -54,9 +54,11 @@ README.md.
 
 ## PICO-8 constraints and gotchas
 
-- Budgets: tokens 7151/8192. CPU: the game runs at 60fps (`_update60`); keep
-  `stat(1)` ≤ 0.45 in realpico (0.5 = the full 60fps frame). The worst case is
-  the finale in the night woods (~0.41).
+- Budgets: 8192 tokens (`test_build.py` fails over it; `shrinko8.py
+  peekaboo_parade.p8 --count` shows usage). CPU: the game runs at 60fps
+  (`_update60`); keep `stat(1)` ≤ 0.45 in realpico (0.5 = the full 60fps
+  frame), which `test_real_pico8.py` enforces. The worst case is the finale in
+  the night woods.
 - Real PICO-8 rejects `if (c) return a return b` on one line, which z8lua
   accepts. In `-x` mode a syntax error makes PICO-8 hang. Avoid nested or
   multi-return short-ifs.
