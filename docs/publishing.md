@@ -39,8 +39,9 @@ channel, and players get the new version.
 
 - **Kind of project:** HTML
 - **Classification:** Games. **Release status:** Released
-- **Pricing:** No payments (the license is non-commercial, and free gets the
-  most plays). Or "$0 or donate" if you'd like a tip jar.
+- **Pricing:** "$0 or donate" with a small suggested donation (say $2).
+  Everyone still plays for free in the browser, with no paywall or nag. See
+  [Donations](#donations).
 - **Embed options:** click to launch in fullscreen *off*; viewport about
   **580 × 540** (PICO-8's player with its touch buttons; nudge it if the page
   crops the buttons). Tick **Mobile friendly** (landscape and portrait) and
@@ -93,6 +94,32 @@ is where most PICO-8 players find new games.
    and the GIF.
 3. To update it later, upload the new `.p8.png` and edit the post to point at
    the new cart. SPLORE picks up the change.
+
+## Donations
+
+The game stays free. Donations are optional tips, offered only to grown-ups
+on the web pages, never inside the game: it's for small kids, so nothing in
+the cart asks for money or links out.
+
+The CC BY-NC-SA license limits what *other people* can do with the game. As
+the copyright holder you can still take tips (or sell it) yourself.
+
+- **itch.io:** pricing "$0 or donate". Before tips can be paid out, itch asks
+  for payout details and a tax form (Edit account → Payouts). Under **Revenue
+  sharing** you choose itch's cut (10% by default, and it can be 0%).
+- **GitHub "Sponsor" button:** add `.github/FUNDING.yml` once there's
+  somewhere to send people, for example:
+
+  ```yaml
+  # any or all of these
+  github: jasonsims            # needs GitHub Sponsors (apply at github.com/sponsors)
+  ko_fi: <your-ko-fi-name>     # quickest to set up
+  custom: ["https://<itch-user>.itch.io/peekaboo-parade"]
+  ```
+
+- **README and itch page:** one quiet line at the end, e.g. *"Peekaboo Parade
+  is free. If your family enjoyed it, you can leave a tip on itch.io."* Add
+  it once the itch page is live, so the link works.
 
 ## Other places worth a post
 
