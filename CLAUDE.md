@@ -24,6 +24,15 @@ are in README.md.
   prerelease `pre-<run>` with the carts and git-cliff notes (`cliff.toml`).
   Pushing a `v*` tag publishes a full release (marked Latest) whose notes cover
   everything since the previous `v*` tag.
+- Keep history clean: one commit per logical unit of work. A bug found in
+  review or testing of work that isn't pushed yet gets folded into that work's
+  commit (`git commit --fixup` + `git rebase --autosquash`, or `--amend`), not
+  added as a `fix:` on top. A separate commit is for a separate change (an
+  unrelated or pre-existing bug, a tooling change). Never rewrite what's already
+  on `master`: once pushed, a follow-up is its own commit.
+- Write each commit message for a first-time reader: what the change does
+  and why, as it stands in the final diff. Not a log of how it got there (no
+  "added X, fixed Y, couldn't do Z, addressed review feedback").
 
 ## Testing
 
