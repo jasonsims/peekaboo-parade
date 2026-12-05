@@ -61,7 +61,7 @@ def main():
 
     # mid-scroll between rooms
     p = new()
-    p.lua("p.x=160 p.y=200")
+    p.lua("p.x=192 p.y=200")
     snap(p, "scroll", 60, "d")
 
     # empty spots: butterflies, birds, flowers

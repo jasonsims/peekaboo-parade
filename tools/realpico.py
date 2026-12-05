@@ -99,7 +99,7 @@ __run(1,32,"call2") __run(40,0,"answer")
 __shot("answer")
 -- scroll from home down to the garden
 new_game()
-p.x,p.y=160,200
+p.x,p.y=192,200
 __run(70,8,"scroll")
 __shot("scroll")
 __run(20,0,"scroll")
