@@ -49,7 +49,8 @@ There's no way to lose: no timer, no enemies, no game over.
 ### Tips for grown-ups
 * The first friend (the puppy) is right next to you at the start, with its tail
   sticking out of the bush. Let your child find it alone. That one find teaches
-  the whole game.
+  the whole game. After the puppy has been found 3 times it hides somewhere new
+  around home each game, and its tail still gives it away.
 * Spots that are hiding a friend **wiggle**, more often the closer you get
   (warmer/colder). Sometimes ears **peek out**.
 * Sparkles mark spots you haven't checked yet.

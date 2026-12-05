@@ -214,3 +214,44 @@ def test_the_mirror_changes_the_onesie_and_the_cart_remembers():
     assert p.lua("return dget(0)") == p.g.kcol
     p.lua("new_game()")  # a new game keeps it, and _init() reads it back
     assert p.g.kcol == (start + 2) % 5
+
+
+PUPPY_SPOT = "local s=anims[1].spot return s.x\\16+s.y\\16*32"  # metatile x + 32*y
+
+
+def test_puppy_waits_by_the_start_until_found_three_times_then_moves():
+    p = start_game()
+    homes = p.lua("local n=0 for s in all(spots) do if (s.ri==4) n+=1 end return n")
+    assert homes >= 3, "home needs more than one place for the puppy to hide"
+    first = p.lua(PUPPY_SPOT)
+    assert abs(first % 32 * 16 - p.g.p["x"]) < 64, "tutorial bush is next to the start"
+    for game in range(3):
+        assert p.lua(PUPPY_SPOT) == first, f"tutorial game {game + 1}"
+        p.lua("find(anims[1]) new_game()")
+    assert p.lua("return dget(1)") == 3  # saved, like the onesie colour
+    seen = set()
+    for seed in range(20):
+        p.g.srand(seed)
+        p.lua("new_game()")
+        seen.add(p.lua(PUPPY_SPOT))
+    assert first in seen and len(seen) == homes
+
+
+def test_puppy_tail_sticks_out_wherever_it_hides():
+    p = start_game()
+    first = p.lua(PUPPY_SPOT)
+    p.lua("dset(1,3)")
+    for seed in range(20):
+        p.g.srand(seed)
+        p.lua("new_game()")
+        if p.lua(PUPPY_SPOT) != first:
+            break
+    assert p.lua(PUPPY_SPOT) != first
+    p.lua("""
+     local o=ospr tail=false
+     ospr=function(n,x,...)
+      if (x==anims[1].spot.x-7) tail=true
+      return o(n,x,...)
+     end""")
+    p.step(2, draw=True)
+    assert p.g.tail

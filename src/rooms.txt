@@ -64,14 +64,14 @@ T.w~~=3T
 T2..==.T
 TTT.=TTT
 
-room home 1 1 ground=grass fx=0 animal=1 spot1=bush
+room home 1 1 ground=grass fx=0 animal=1 spot1=bush spot2=bush spot3=basket
 TTT==TTT
 THH==,.T
 THH==..T
 .==..1..
 ========
-T,..==,T
-T,T.==.T
+T,2.==,T
+T,T.==3T
 TTT==TTT
 
 room orchard 2 1 ground=grass fx=6 animal=6 spot1=basket spot2=haystack spot3=bush

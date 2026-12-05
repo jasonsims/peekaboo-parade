@@ -65,7 +65,7 @@ function new_game()
  idle_t,hint_t,call_t,party,bump_cd,armed=0,0,0,nil,0
  inside,door_t,mir_on=false,0
  ball={x=88,y=84,vx=0,vy=0,z=0,vz=0}
- for s in all(split("0,2,2,130,6;0,6,2,132,4;0,5,5,110,1;1,2,2,128,1;1,6,2,128,1;1,4,5,128,1;2,2,2,134,6;2,5,2,136,1;2,3,5,134,6;3,6,2,138,1;3,6,5,110,1;3,1,6,138,1;4,5,3,110,1;5,3,2,140,3;5,6,3,142,2;5,3,5,110,1;6,4,2,162,0;6,4,4,162,0;6,5,6,128,1;7,6,2,142,2;7,3,4,160,7;7,2,6,110,1;8,5,1,164,2;8,5,4,166,5;8,2,5,164,2",";")) do
+ for s in all(split("0,2,2,130,6;0,6,2,132,4;0,5,5,110,1;1,2,2,128,1;1,6,2,128,1;1,4,5,128,1;2,2,2,134,6;2,5,2,136,1;2,3,5,134,6;3,6,2,138,1;3,6,5,110,1;3,1,6,138,1;4,5,3,110,1;4,2,5,110,1;4,6,6,140,3;5,3,2,140,3;5,6,3,142,2;5,3,5,110,1;6,4,2,162,0;6,4,4,162,0;6,5,6,128,1;7,6,2,142,2;7,3,4,160,7;7,2,6,110,1;8,5,1,164,2;8,5,4,166,5;8,2,5,164,2",";")) do
   local v=split(s)
   local ri=v[1]
   add(spots,{
@@ -81,7 +81,10 @@ function new_game()
   for s in all(spots) do
    if (s.ri==ri) add(c,s)
   end
-  local s=rnd(c)
+  -- tutorial: until the puppy has been
+  -- found 3 times, it's in the bush next
+  -- to the start (home's first spot)
+  local s=ri==4 and dget(1)<3 and c[1] or rnd(c)
   local d=adat[id]
   local a={id=id,n=d[1],n2=d[2],face=d[3],
    voice=d[4],hop=d[5],spd=d[6],wad=d[7],
@@ -93,8 +96,6 @@ function new_game()
   s.ani=a
   anims[id]=a
  end
- -- tutorial: puppy wags its tail
- anims[1].spot.tail=true
  p={x=160,y=190,d=3,wt=0}
  rx,ry,camx,camy=1,1,128,128
  trans=nil
@@ -248,7 +249,8 @@ end
 
 function find(a)
  a.st,a.t,a.sx,a.sy=1,0,a.x,a.y
- a.spot.tail,a.answer=false
+ a.answer=nil
+ if (a.id==1) dset(1,dget(1)+1)
  found+=1
  idle_t,hint_t=0,0
  -- music has channels 0-1: voices
@@ -893,8 +895,8 @@ function draw_spot(s)
  if a and a.st==0 then
   local up=0
   if (s.peek>0) up=min(min(s.peek,56-s.peek),8)
-  if s.tail then
-   -- tutorial: tail sticks out
+  if a.id==1 then
+   -- the puppy's tail always sticks out
    clp(s.x-camx-8,s.y-camy,10,16)
    ospr(fr%30<15 and a.n or a.n2,s.x-7,s.y+1,false)
    clip()

@@ -40,7 +40,7 @@ are in README.md.
 
 ## PICO-8 constraints and gotchas
 
-- Budgets: tokens 7125/8192. CPU: the game runs at 60fps (`_update60`); keep
+- Budgets: tokens 7145/8192. CPU: the game runs at 60fps (`_update60`); keep
   `stat(1)` ≤ 0.45 in realpico (0.5 = the full 60fps frame). The worst case is
   the finale in the night woods (~0.41).
 - Real PICO-8 rejects `if (c) return a return b` on one line, which z8lua
@@ -70,7 +70,9 @@ are in README.md.
   into a spot. ❎/🅾️ calls out (a hidden friend answers; otherwise the parade
   sings and an arrow points onward). Stars are the points (10 per friend, 2 per
   empty spot).
-- The puppy in the home bush (tail sticking out) is the tutorial. Hiding places
+- The puppy in the bush next to the start (tail sticking out) is the tutorial
+  for the first 3 times it's found (count saved in `dget(1)`). After that it
+  hides at any of home's spots, tail still out. Hiding places
   are reshuffled every game. Play-again needs a fresh button press after the
   end card is up.
 - Tooling: ruff (Python), shellcheck, actionlint, shrinko8 (PICO-8 Lua; no

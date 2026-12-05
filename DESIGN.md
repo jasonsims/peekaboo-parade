@@ -88,6 +88,10 @@ does is press arrows. Walking into the bush teaches the whole game in about
 3 seconds: wiggle means look there, bump means search, the friend follows you,
 and you get stars.
 
+Once the puppy has been found 3 times (saved on the cart), it stops waiting in
+that bush and hides at random in one of home's three spots, like everyone else.
+Its tail still sticks out, so it stays the easy one.
+
 ## 4. World (3×3)
 
 ```
@@ -99,7 +103,7 @@ and you get stars.
  ├──────────────┼──────────────┼──────────────┤
  │ POND         │ HOME         │ ORCHARD      │
  │ duck         │ puppy        │ kitty        │
- │ reeds/rock   │ (tutorial)   │ basket/crate │
+ │ reeds/rock   │ bushes/basket│ basket/crate │
  ├──────────────┼──────────────┼──────────────┤
  │ BEACH        │ FARM GARDEN  │ MUSHROOM WOOD│
  │ turtle       │ piggy        │ owl          │
