@@ -18,7 +18,8 @@ are in README.md.
 - `tools/web.sh --publish` exports the web player with real PICO-8 and pushes
   it to the `gh-pages` branch (GitHub Pages, the repo's homepage). CI can't run
   it, so after a game change the published page stays stale until someone runs
-  it locally.
+  it locally. `tools/itch.sh --push user/game` does the same for itch.io
+  (butler). `docs/publishing.md` lists every place the game is published.
 - Conventional commits (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `chore:`…).
   Default branch is `master`. Every push to `master` that passes CI publishes a
   prerelease `pre-<run>` with the carts and git-cliff notes (`cliff.toml`).
