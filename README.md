@@ -11,6 +11,8 @@ No reading, no timer, no enemies, no way to lose.
 
 ![title](shots/label.png)
 
+![Finding the puppy, the parade growing, and the fireworks at the end](shots/demo.gif)
+
 A recorded playthrough of the whole game (by the test bot) is in [`shots/demo.mp4`](shots/demo.mp4).
 
 ## Play it
