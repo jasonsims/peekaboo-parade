@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Browser version. Exports the cart as a web player into dist/web/ using real
 # PICO-8 (so it can't run in CI). `tools/web.sh --publish` also pushes it to the
-# gh-pages branch, which GitHub Pages serves as the repo's homepage.
+# gh-pages branch, which GitHub Pages serves at https://peekaboo.jsonsims.com.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v pico8 >/dev/null || { echo "web.sh needs PICO-8 on PATH" >&2; exit 1; }
@@ -11,7 +11,8 @@ rm -rf "$out" && mkdir -p "$out"
 cp peekaboo_parade.p8 "$out/"
 (cd "$out" && pico8 -home ../../tools/.pico8home peekaboo_parade.p8 -export index.html >/dev/null)
 rm "$out/peekaboo_parade.p8"
-touch "$out/.nojekyll" # plain files, no Jekyll build on Pages
+# GitHub Pages files: CNAME (custom domain), .nojekyll (serve as-is, no Jekyll)
+cp -r web/. "$out/"
 echo "exported $out/index.html (open it in a browser to try it)"
 [ "${1:-}" = --publish ] || exit 0
 

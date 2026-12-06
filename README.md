@@ -17,8 +17,8 @@ A recorded playthrough of the whole game (by the test bot) is in [`shots/demo.mp
 
 ## Play it
 
-**In your browser:** <https://jasonsims.github.io/peekaboo-parade/>. Nothing to
-install, and it works on phones and tablets too.
+**In your browser:** <https://peekaboo.jsonsims.com>. Nothing to install, and it
+works on phones and tablets too.
 
 **On a Miyoo Mini** (tested on a Miyoo Mini+ with Onion OS): copy
 `peekaboo_parade.p8.png` from the [Releases](https://github.com/jasonsims/peekaboo-parade/releases)
