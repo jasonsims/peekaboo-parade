@@ -18,7 +18,8 @@ README.md.
 - `tools/web.sh --publish` exports the web player with real PICO-8 and pushes
   it to the `gh-pages` branch (GitHub Pages, the repo's homepage). CI can't run
   it, so after a game change the published page stays stale until someone runs
-  it locally.
+  it locally. itch.io gets the same export:
+  `butler push dist/web <user>/peekaboo-parade:html5`.
 - Conventional commits (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `chore:`…).
   Default branch is `master`. Every push to `master` that passes CI publishes a
   prerelease `pre-<run>` with the carts and git-cliff notes (`cliff.toml`).
