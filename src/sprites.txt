@@ -1133,7 +1133,7 @@ ffffffff
 7d777777
 77777777
 
-:water 8x8 flags=5
+:water 8x8 flags=4
 cccccccc
 cccccccc
 cccccccc
@@ -1143,7 +1143,7 @@ cccccccc
 cccccccc
 cccccccc
 
-:water2 8x8 flags=5
+:water2 8x8 flags=4
 cccccccc
 cccccccc
 cc777ccc
@@ -1153,7 +1153,7 @@ cccccc77
 cccccccc
 cccccccc
 
-:water_top 8x8 flags=5
+:water_top 8x8 flags=4
 33333333
 11111111
 11111111
@@ -1163,7 +1163,7 @@ cccccc77
 cccccccc
 cccccccc
 
-:water_l 8x8 flags=5
+:water_l 8x8 flags=4
 1ccccccc
 1ccccccc
 1ccccccc
@@ -1173,7 +1173,7 @@ cccccccc
 1ccccccc
 1ccccccc
 
-:water_r 8x8 flags=5
+:water_r 8x8 flags=4
 ccccccc1
 ccccccc1
 cc77ccc1
@@ -1183,7 +1183,7 @@ ccccccc1
 ccccccc1
 ccccccc1
 
-:water_tl 8x8 flags=5
+:water_tl 8x8 flags=4
 33333333
 11111111
 11111111
@@ -1193,7 +1193,7 @@ ccccccc1
 1ccccccc
 1ccccccc
 
-:water_tr 8x8 flags=5
+:water_tr 8x8 flags=4
 33333333
 11111111
 11111111
@@ -1203,7 +1203,7 @@ ccccc771
 ccccccc1
 ccccccc1
 
-:lily 8x8 flags=5
+:lily 8x8 flags=4
 cccccccc
 cc3bb3cc
 c3bbbe3c

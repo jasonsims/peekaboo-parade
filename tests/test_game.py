@@ -268,3 +268,46 @@ def test_walking_down_from_the_start_searches_nothing():
     p = start_game()
     p.step(60, "d")
     assert p.lua("local n=0 for s in all(spots) do if (s.done) n+=1 end return n") == 0
+
+
+def test_you_can_swim_in_the_water():
+    p = start_game()
+    p.lua("p.x,p.y,rx,ry,camx,camy=40,302,0,2,0,256 enter_room()")  # beach, by the sea
+    p.log()
+    p.step(30, "l")
+    assert p.g.p["x"] < 24, "the sea is not a wall"
+    assert p.lua("return wet(p.x,p.y)")
+    calls = [c[0] for c in sfx_calls(p.log())]
+    assert SFX["splash"] in calls and SFX["bump"] not in calls
+
+
+def test_you_cannot_swim_out_of_the_world():
+    # the beach's bottom and left exit openings are sea at the world's edge
+    for x, y, way in ((64, 370, "d"), (20, 320, "l")):
+        p = start_game()
+        p.lua(f"p.x,p.y,rx,ry,camx,camy={x},{y},0,2,0,256 enter_room()")
+        p.step(90, way)
+        assert p.g.p["y"] < 383 and p.g.p["x"] >= 7  # as at any other room edge
+        assert p.g.rx == 0 and p.g.ry == 2
+
+
+def test_splashing_in_does_not_wait_for_a_wall_bump():
+    p = start_game()
+    p.lua("p.x,p.y,rx,ry,camx,camy=40,302,0,2,0,256 enter_room() bump_cd=24")
+    p.log()
+    p.step(30, "l")
+    assert SFX["splash"] in [c[0] for c in sfx_calls(p.log())]
+
+
+def test_you_only_sink_once_past_the_bank():
+    p = start_game()
+    p.lua("p.x,p.y,rx,ry,camx,camy=40,128+24,0,1,0,128 enter_room()")  # pond, above the water
+    top = None  # first row of the water tile (its top 3 rows are grass and bank)
+    for _ in range(40):
+        p.step(1, "d")
+        y = p.g.p["y"]
+        if top is None and p.lua("return fget(tile(p.x,p.y-2))&4>0"):
+            top = y - 2
+        if p.lua("return wet(p.x,p.y)"):
+            break
+    assert top is not None and y - 2 >= top + 3

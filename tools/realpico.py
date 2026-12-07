@@ -118,6 +118,13 @@ __shot("house_out")
 -- night woods with a full parade, then the finale
 for i=1,8 do find(anims[i]) end
 __run(70,0,"parade")
+-- the whole parade swimming in the sea
+p.x,p.y,rx,ry,camx,camy=24,2*128+120,0,2,0,256
+enter_room()
+hist={} for i=1,140 do add(hist,{p.x+i*0.7,p.y}) end
+for a in all(parade) do a.st,a.x,a.y=3,p.x+a.slot*10,p.y end
+__run(20,1,"swim")
+__shot("swim")
 p.x,p.y,rx,ry,camx,camy=2*128+56,2*128+60,2,2,256,256
 enter_room()
 hist={} for i=1,140 do add(hist,{p.x-i*0.8,p.y}) end

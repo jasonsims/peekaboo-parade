@@ -94,7 +94,7 @@ function new_game()
   s.ani=a
   anims[id]=a
  end
- p={x=160,y=190,d=3,wt=0}
+ p={x=160,y=190,d=3,wt=0,sc=0}
  rx,ry,camx,camy=1,1,128,128
  trans=nil
  enter_room()
@@ -119,13 +119,20 @@ function solid(x,y)
  -- in the house: walls all round, and
  -- the doorway in the middle at the bottom
  if (inside) return x<7 or x>120 or y<53 or y>125 and abs(x-64)>10
- if (x<0 or y<0 or x>=384 or y>=384) return true
+ -- (the world's own edge has no openings)
+ if (x<2 or y<2 or x>381 or y>381) return true
  -- rooms only connect through the
  -- openings in the middle of each edge
  local lx,ly=x%128,y%128
  if ((lx<2 or lx>125) and (ly<48 or ly>79)) return true
  if ((ly<2 or ly>125) and (lx<48 or lx>79)) return true
  return fget(tile(x,y),0)
+end
+
+-- feet in the water (you can swim);
+-- y-5 skips the bank atop water_top
+function wet(x,y)
+ return not inside and fget(tile(x,y-2))&fget(tile(x,y-5))&4>0
 end
 
 function spot_at(x,y)
@@ -359,6 +366,7 @@ function upd_player()
  if (btn(3)) dy=1
  if (call_t>0) call_t-=1
  if (bump_cd>0) bump_cd-=1
+ if (p.sc>0) p.sc-=1
  if ((btnp(4) or btnp(5)) and not party) do_call()
  if dx==0 and dy==0 then
   p.wt=0
@@ -372,11 +380,18 @@ function upd_player()
  if dx~=0 and dy~=0 then
   dx*=0.75 dy*=0.75
  end
+ local sw=wet(p.x,p.y)
  local ox,oy=p.x,p.y
  spot_hit=false
  walk(dx,dy)
  if p.x~=ox or p.y~=oy then
   p.wt=(p.wt+1)%0x7080
+  -- splash in and out of the water
+  if wet(p.x,p.y)~=sw and p.sc==0 then
+   p.sc=24
+   burst(p.x,p.y-4,6,5,{12,7},0.8,1)
+   sfx($splash)
+  end
   -- (the parade waits outside the house)
   if not inside then
    add(hist,{p.x,p.y},1)
@@ -413,6 +428,12 @@ end
 function step_fx()
  if (p.wt%10~=0) return
  local f,ri=fget(tile(p.x,p.y-1)),room_of(p.x,p.y)
+ if wet(p.x,p.y) then
+  -- swimming: ripples and drops
+  part(p.x,p.y-5,0,0,30,9)
+  burst(p.x,p.y-5,2,1,{12,7},0.5,0.6)
+  return
+ end
  -- footprints in sand, snow, path
  -- (not in the dusk woods: particles skip the tint)
  if f&16>0 and ri~=8 then
@@ -916,11 +937,24 @@ function draw_anim(a)
  local fr2=a.wt%a.spd<a.spd/2
  local x,y=a.x-8,a.y-15-a.z
  if (a.wad==1 and a.wt>0 and p.wt>0) x+=sin(a.wt/a.spd)*0.8
- if (a.st==3 or a.st==2) shadow(a.x,a.y,4)
+ if (a.st>=2) dunk(a.x,a.y,4)
  ospr(fr2 and a.n or a.n2,x,y,a.fx)
+ clip()
  if a.st==1 then
   -- "!" when found
   spr(@bang,a.x-4,y-10+sin(a.t/20))
+ end
+end
+
+-- a ripple ring instead of a shadow,
+-- and the bottom half under the water
+-- (clip() after drawing)
+function dunk(x,y,w)
+ if wet(x,y) then
+  oval(x-w-1,y-8,x+w,y-3,fr%30<15 and 7 or 12)
+  clp(0,0,128,y-camy-6)
+ else
+  shadow(x,y,w)
  end
 end
 
@@ -938,8 +972,9 @@ function draw_player()
  end
  if (call_t>10 or (party and party%40<20)) n,fx=@kid_c,false
  local bob=(ph%2==1) and 1 or 0
- shadow(p.x,p.y,5)
+ dunk(p.x,p.y,5)
  ospr(n,p.x-8,p.y-16-bob,fx,kpals[kcol+1])
+ clip()
 end
 
 function draw_critter(c)

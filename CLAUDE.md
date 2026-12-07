@@ -92,6 +92,8 @@ README.md.
   hides at any of home's spots, tail still out. Hiding places
   are reshuffled every game. Play-again needs a fresh button press after the
   end card is up.
+- Water is swimmable (the kid and parade sink to the waist). Same speed as
+  walking: the parade spaces itself by frames, so slower wading bunches it. Chosen over a raft: no new state, and the parade follows for free.
 - Tooling: ruff (Python), shellcheck, actionlint, shrinko8 (PICO-8 Lua; no
   formatter understands PICO-8 syntax). Versions are pinned in
   `tools/requirements.txt` and shrinko8 by commit in `tools/setup.sh`.
